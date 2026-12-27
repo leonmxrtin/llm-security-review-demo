@@ -3,7 +3,7 @@
 import hmac
 import os
 
-PROTECTED = {"/admin/stats"}
+PROTECTED = {"/admin/stats", "/admin/uptime"}
 
 
 def is_allowed(path, headers):
