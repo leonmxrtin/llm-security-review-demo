@@ -1,0 +1,19 @@
+name: Greet
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "New issue: ${{ github.event.issue.title }}"
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Thanks for the report!"
