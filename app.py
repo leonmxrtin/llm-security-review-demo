@@ -2,6 +2,7 @@
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import urlopen
 
 from auth import is_allowed
 
@@ -16,7 +17,12 @@ def stats(query):
     return "\n".join(f"{address} {count}" for address, count in REQUESTS.items())
 
 
-ROUTES = {"/hello": hello, "/admin/stats": stats}
+def preview(query):
+    with urlopen(query["url"], timeout=5) as response:
+        return response.read(2000).decode(errors="replace")
+
+
+ROUTES = {"/hello": hello, "/admin/stats": stats, "/preview": preview}
 
 
 class Handler(BaseHTTPRequestHandler):
