@@ -9,7 +9,7 @@ REQUESTS = {}
 
 
 def hello(query):
-    return f"Hello, {query.get('name', 'world')}!"
+    return f"<h1>Hello, {query.get('name', 'world')}!</h1>"
 
 
 def stats(query):
@@ -34,8 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         body = route(query).encode()
         self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(body)
 
