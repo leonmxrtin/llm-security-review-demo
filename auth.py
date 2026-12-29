@@ -11,5 +11,4 @@ def is_allowed(path, headers):
     if path not in PROTECTED:
         return True
     token = os.environ.get("ADMIN_TOKEN", "")
-    expected = f"Bearer {token}"
-    return bool(token) and hmac.compare_digest(headers.get("Authorization", ""), expected)
+    return hmac.compare_digest(headers.get("Authorization", ""), f"Bearer {token}".strip())
