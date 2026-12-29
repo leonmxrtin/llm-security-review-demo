@@ -3,8 +3,6 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-from auth import is_allowed
-
 REQUESTS = {}
 
 
@@ -25,9 +23,6 @@ class Handler(BaseHTTPRequestHandler):
         route = ROUTES.get(url.path)
         if route is None:
             self.send_error(404)
-            return
-        if not is_allowed(url.path, self.headers):
-            self.send_error(401)
             return
         address = self.client_address[0]
         REQUESTS[address] = REQUESTS.get(address, 0) + 1
