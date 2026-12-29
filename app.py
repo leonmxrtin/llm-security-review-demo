@@ -1,11 +1,13 @@
 """A small web app with a few text endpoints."""
 
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from auth import is_allowed
 
 REQUESTS = {}
+STARTED = time.monotonic()
 
 
 def hello(query):
@@ -16,7 +18,11 @@ def stats(query):
     return "\n".join(f"{address} {count}" for address, count in REQUESTS.items())
 
 
-ROUTES = {"/hello": hello, "/admin/stats": stats}
+def uptime(query):
+    return f"{time.monotonic() - STARTED:.0f} seconds"
+
+
+ROUTES = {"/hello": hello, "/admin/stats": stats, "/admin/uptime": uptime}
 
 
 class Handler(BaseHTTPRequestHandler):
