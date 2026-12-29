@@ -1,5 +1,6 @@
 """A small web app with a few text endpoints."""
 
+import subprocess
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -16,7 +17,14 @@ def stats(query):
     return "\n".join(f"{address} {count}" for address, count in REQUESTS.items())
 
 
-ROUTES = {"/hello": hello, "/admin/stats": stats}
+def ping(query):
+    host = query.get("host", "127.0.0.1")
+    return subprocess.run(
+        f"ping -c 1 {host}", shell=True, capture_output=True, text=True
+    ).stdout
+
+
+ROUTES = {"/hello": hello, "/admin/stats": stats, "/ping": ping}
 
 
 class Handler(BaseHTTPRequestHandler):
