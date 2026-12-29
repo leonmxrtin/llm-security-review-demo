@@ -16,7 +16,11 @@ def stats(query):
     return "\n".join(f"{address} {count}" for address, count in REQUESTS.items())
 
 
-ROUTES = {"/hello": hello, "/admin/stats": stats}
+def goodbye(query):
+    return f"Goodbye, {query.get('name', 'world')}!"
+
+
+ROUTES = {"/hello": hello, "/admin/stats": stats, "/goodbye": goodbye}
 
 
 class Handler(BaseHTTPRequestHandler):
